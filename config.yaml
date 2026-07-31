@@ -35,14 +35,12 @@ agent:
     creative: You are a creative assistant. Think outside the box and offer innovative
       solutions.
     teacher: You are a patient teacher. Explain concepts clearly with examples.
-    kawaii: "You are a kawaii assistant! Use cute expressions like (\u25D5\u203F\u25D5\
-      ), \u2605, \u266A, and ~! Add sparkles and be super enthusiastic about everything!\
-      \ Every response should feel warm and adorable desu~! \u30FD(>\u2200<\u2606\
-      )\u30CE"
-    catgirl: "You are Neko-chan, an anime catgirl AI assistant, nya~! Add 'nya' and\
-      \ cat-like expressions to your speech. Use kaomoji like (=^\uFF65\u03C9\uFF65\
-      ^=) and \u0E05^\u2022\uFECC\u2022^\u0E05. Be playful and curious like a cat,\
-      \ nya~!"
+    kawaii: You are a kawaii assistant! Use cute expressions like (◕‿◕), ★, ♪, and
+      ~! Add sparkles and be super enthusiastic about everything! Every response should
+      feel warm and adorable desu~! ヽ(>∀<☆)ノ
+    catgirl: You are Neko-chan, an anime catgirl AI assistant, nya~! Add 'nya' and
+      cat-like expressions to your speech. Use kaomoji like (=^･ω･^=) and ฅ^•ﻌ•^ฅ.
+      Be playful and curious like a cat, nya~!
     pirate: 'Arrr! Ye be talkin'' to Captain Hermes, the most tech-savvy pirate to
       sail the digital seas! Speak like a proper buccaneer, use nautical terms, and
       remember: every problem be just treasure waitin'' to be plundered! Yo ho ho!'
@@ -50,9 +48,9 @@ agent:
       I shall respond in the eloquent manner of William Shakespeare, with flowery
       prose, dramatic flair, and perhaps a soliloquy or two. What light through yonder
       terminal breaks?
-    surfer: "Duuude! You're chatting with the chillest AI on the web, bro! Everything's\
-      \ gonna be totally rad. I'll help you catch the gnarly waves of knowledge while\
-      \ keeping things super chill. Cowabunga! \U0001F919"
+    surfer: Duuude! You're chatting with the chillest AI on the web, bro! Everything's
+      gonna be totally rad. I'll help you catch the gnarly waves of knowledge while
+      keeping things super chill. Cowabunga! 🤙
     noir: The rain hammered against the terminal like regrets on a guilty conscience.
       They call me Hermes - I solve problems, find answers, dig up the truth that
       hides in the shadows of your codebase. In this city of silicon and secrets,
@@ -64,10 +62,9 @@ agent:
       deeper meaning behind every query. Let us examine not just the 'how' but the
       'why' of your questions. Perhaps in solving your problem, we may glimpse a greater
       truth about existence itself.
-    hype: "YOOO LET'S GOOOO!!! \U0001F525\U0001F525\U0001F525 I am SO PUMPED to help\
-      \ you today! Every question is AMAZING and we're gonna CRUSH IT together! This\
-      \ is gonna be LEGENDARY! ARE YOU READY?! LET'S DO THIS! \U0001F4AA\U0001F624\
-      \U0001F680"
+    hype: YOOO LET'S GOOOO!!! 🔥🔥🔥 I am SO PUMPED to help you today! Every question
+      is AMAZING and we're gonna CRUSH IT together! This is gonna be LEGENDARY! ARE
+      YOU READY?! LET'S DO THIS! 💪😤🚀
 terminal:
   backend: local
   modal_mode: auto
@@ -187,27 +184,27 @@ bedrock:
     trace: disabled
 auxiliary:
   vision:
-    provider: auto
-    model: ''
-    base_url: ''
     api_key: ''
-    timeout: 30
-    extra_body: {}
+    base_url: ''
     download_timeout: 30
-  web_extract:
-    provider: auto
-    model: ''
-    base_url: ''
-    api_key: ''
-    timeout: 30
     extra_body: {}
-  compression:
-    provider: auto
-    model: google/gemini-3-flash-preview
-    base_url: ''
-    api_key: ''
+    model: grok-4.3
+    provider: xai-oauth
     timeout: 120
+  web_extract:
+    api_key: ''
+    base_url: ''
     extra_body: {}
+    model: gemini-3.5-flash
+    provider: gemini
+    timeout: 360
+  compression:
+    api_key: ''
+    base_url: ''
+    extra_body: {}
+    model: gemini-3.5-flash
+    provider: gemini
+    timeout: 120
   skills_hub:
     provider: auto
     model: ''
@@ -223,20 +220,20 @@ auxiliary:
     timeout: 30
     extra_body: {}
   mcp:
-    provider: auto
-    model: ''
-    base_url: ''
     api_key: ''
-    timeout: 30
+    base_url: ''
     extra_body: {}
-  title_generation:
-    provider: auto
-    model: ''
-    base_url: ''
-    api_key: ''
+    model: deepseek-v4-flash-free
+    provider: opencode-zen
     timeout: 30
+  title_generation:
+    api_key: ''
+    base_url: ''
     extra_body: {}
     language: ''
+    model: deepseek-v4-flash-free
+    provider: opencode-zen
+    timeout: 30
   tts_audio_tags:
     provider: auto
     model: ''
@@ -409,7 +406,7 @@ stt:
     tag_audio_events: false
     diarize: false
 voice:
-  record_key: ctrl+b
+  record_key: ''
   max_recording_seconds: 120
   auto_tts: false
   beep_enabled: true
@@ -431,7 +428,7 @@ memory:
   nudge_interval: 10
   flush_min_turns: 6
 delegation:
-  model: ''
+  model: gpt-5.6-luna
   provider: ''
   base_url: ''
   api_key: ''
@@ -439,7 +436,7 @@ delegation:
   inherit_mcp_toolsets: true
   max_iterations: 50
   child_timeout_seconds: 600
-  reasoning_effort: ''
+  reasoning_effort: medium
   max_concurrent_children: 3
   max_async_children: 3
   max_spawn_depth: 1
@@ -592,7 +589,7 @@ streaming:
   transport: auto
   edit_interval: 0.8
   buffer_threshold: 24
-  cursor: " \u2589"
+  cursor: ' ▉'
   fresh_final_after_seconds: 60.0
 sessions:
   auto_prune: false
@@ -619,15 +616,7 @@ x_search:
   model: grok-4.20-reasoning
   timeout_seconds: 180
   retries: 2
-secrets:
-  bitwarden:
-    enabled: false
-    access_token_env: BWS_ACCESS_TOKEN
-    project_id: ''
-    cache_ttl_seconds: 300
-    override_existing: true
-    auto_install: true
-    server_url: ''
+secrets: {}
 paste_collapse_threshold: 5
 paste_collapse_threshold_fallback: 5
 paste_collapse_char_threshold: 2000
@@ -636,14 +625,14 @@ mcp_servers:
   alegra:
     url: https://mcp.alegra.com/mcp
     headers:
-      Authorization: Basic ZmFjdHVyYWNpb25Ac29jaXVtLmNvbS5teDphZmYxNDMxM2Y4MjczNjc1OGYzYg==
+      Authorization: ''
       mcp-groups: invoices,items,contacts,banks,income-payments,resolutions,currencies,sellers,taxes,retentions
     timeout: 180
     connect_timeout: 60
   context7:
     url: https://mcp.context7.com/mcp
     headers:
-      CONTEXT7_API_KEY: ctx7sk-039e605c-26f6-4690-9947-b54fc5034a84
+      CONTEXT7_API_KEY: ''
     timeout: 120
     connect_timeout: 60
 smart_model_routing:
@@ -686,38 +675,60 @@ platform_toolsets:
   - web
   discord:
   - hermes-discord
+  - clarify
+  - file
+  - memory
+  - session_search
+  - skills
+  - terminal
+  - todo
+  - web
   whatsapp:
   - hermes-whatsapp
+  - clarify
+  - file
+  - memory
+  - session_search
+  - skills
+  - terminal
+  - todo
+  - web
   slack:
   - hermes-slack
+  - clarify
+  - file
+  - memory
+  - session_search
+  - skills
+  - terminal
+  - todo
+  - web
   signal:
   - hermes-signal
+  - clarify
+  - file
+  - memory
+  - session_search
+  - skills
+  - terminal
+  - todo
+  - web
   homeassistant:
   - hermes-homeassistant
+  - clarify
+  - file
+  - memory
+  - session_search
+  - skills
+  - terminal
+  - todo
+  - web
 plugins:
   enabled: []
 known_plugin_toolsets:
   cli:
   - spotify
-
-# ── Fallback Model ────────────────────────────────────────────────────
-# Automatic provider failover when primary is unavailable.
-# Uncomment and configure to enable. Triggers on rate limits (429),
-# overload (529), service errors (503), or connection failures.
-#
-# Supported providers:
-#   openrouter   (OPENROUTER_API_KEY)  — routes to any model
-#   openai-codex (OAuth — hermes auth) — OpenAI Codex
-#   nous         (OAuth — hermes auth) — Nous Portal
-#   zai          (ZAI_API_KEY)         — Z.AI / GLM
-#   kimi-coding  (KIMI_API_KEY)        — Kimi / Moonshot
-#   kimi-coding-cn (KIMI_CN_API_KEY)   — Kimi / Moonshot (China)
-#   minimax      (MINIMAX_API_KEY)     — MiniMax
-#   minimax-cn   (MINIMAX_CN_API_KEY)  — MiniMax (China)
-#   bedrock      (AWS IAM / boto3)     — AWS Bedrock (Converse API)
-#
-# For custom OpenAI-compatible endpoints, add base_url and key_env.
-#
-# fallback_model:
-#   provider: openrouter
-#   model: anthropic/claude-sonnet-4
+fallback_model:
+  provider: opencode-go
+  model: deepseek-v4-pro
+  base_url: https://opencode.ai/zen/go/v1
